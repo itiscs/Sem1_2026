@@ -41,3 +41,27 @@ Console.WriteLine($"k = {k} x = {x}");
 k = x;
 x = 7;
 Console.WriteLine($"k = {k} x = {x}");
+
+
+
+//f2.Mult(new Fraction(3, 5));
+
+//Console.WriteLine($"f2= {f2}");
+
+//var f5 = Fraction.Mult(f, f2);
+
+Console.WriteLine($"{f} * {f2} = {f*f2}");
+
+Console.WriteLine(++f3);
+
+Console.WriteLine(f3);
+
+var k1 = new Fraction(2, 3);
+var k2 = new Fraction(-6, -9);
+
+Console.WriteLine($"{k1} < {k2}: {k1<k2}");
+
+Console.WriteLine($"{k1} == {k2}: {k1 == k2}");
+
+
+//Console.WriteLine(k1.Equals(new int[] {5,6}));

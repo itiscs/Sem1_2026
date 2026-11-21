@@ -1,5 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Numerics;
+using System.Runtime.Remoting;
+using System.Security.Cryptography;
 using System.Text;
 
 namespace FractionApp
@@ -110,6 +113,79 @@ namespace FractionApp
         {
             return znam;
         }
+
+        // операторы
+
+        public void Mult(Fraction f)
+        {
+            this.Chis = this.Chis * f.Chis;
+            this.Znam = this.Znam * f.Znam;
+        }
+        public static Fraction Mult(Fraction f1, Fraction f2)
+        {
+            return new Fraction(f1.Chis * f2.Chis, f1.Znam * f2.Znam);
+        }
+        public static Fraction operator*(Fraction f1, Fraction f2)
+        {
+            return new Fraction(f1.Chis * f2.Chis, f1.Znam * f2.Znam);
+        }
+        public static Fraction operator /(Fraction f1, Fraction f2)
+        {
+            return new Fraction(f1.Chis * f2.Znam, f1.Chis * f2.Znam);
+        }
+        public static Fraction operator +(Fraction f1, Fraction f2)
+        {
+            return new Fraction(f1.Chis * f2.Znam + f1.Znam*f2.Chis, 
+                 f1.Znam * f2.Znam);
+        }
+        public static Fraction operator -(Fraction f1, Fraction f2)
+        {
+            return new Fraction(f1.Chis * f2.Znam - f1.Znam * f2.Chis,
+                 f1.Znam * f2.Znam);
+        }
+        public static Fraction operator ++(Fraction f)
+        {
+            return new Fraction(f.Chis + f.Znam, f.Znam);
+        }
+
+        public static bool operator>(Fraction f1, Fraction f2)
+        {
+            return f1.Chis*f2.Znam > f2.Chis*f1.Znam;
+        }
+        public static bool operator<(Fraction f1, Fraction f2)
+        {
+            return f1.Chis * f2.Znam < f2.Chis * f1.Znam;
+        }
+        public static bool operator >=(Fraction f1, Fraction f2)
+        {
+            return f1.Chis * f2.Znam >= f2.Chis * f1.Znam;
+        }
+        public static bool operator <=(Fraction f1, Fraction f2)
+        {
+            return f1.Chis * f2.Znam >= f2.Chis * f1.Znam;
+        }
+
+
+        public static bool operator==(Fraction f1, Fraction f2)
+        {
+            return f1.Chis == f2.Chis &&  f1.Znam == f2.Znam;
+        }
+
+        public static bool operator !=(Fraction f1, Fraction f2)
+        {
+            return ! (f1==f2);
+        }
+
+        public override bool Equals(object? obj)
+        {
+            if(obj is Fraction)
+            {
+                Fraction f = (Fraction)obj;
+                return this == f;
+            }
+            return false;
+        }
+
 
         public override string ToString()
         {
