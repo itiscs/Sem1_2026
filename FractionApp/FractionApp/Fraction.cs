@@ -7,7 +7,7 @@ using System.Text;
 
 namespace FractionApp
 {
-    public class Fraction   // класс
+    public class Fraction:IComparable  // класс
     {
         // поля
         private int chis;
@@ -165,13 +165,12 @@ namespace FractionApp
             return f1.Chis * f2.Znam >= f2.Chis * f1.Znam;
         }
 
-
         public static bool operator==(Fraction f1, Fraction f2)
         {
             return f1.Chis == f2.Chis &&  f1.Znam == f2.Znam;
         }
 
-        public static bool operator !=(Fraction f1, Fraction f2)
+        public static bool operator!=(Fraction f1, Fraction f2)
         {
             return ! (f1==f2);
         }
@@ -192,6 +191,19 @@ namespace FractionApp
             if (Znam == 1)
                 return $"{chis}";
             return $"{chis}/{znam}";
+        }
+
+        public int CompareTo(object? obj)
+        { 
+            Fraction f = obj as Fraction ?? throw new ArgumentException("неправильный тип");
+
+            if (this < f)
+                return -1;
+
+            if (this == f)
+                return 0;
+
+            return -1;
         }
     }
 

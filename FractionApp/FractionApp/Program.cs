@@ -57,7 +57,7 @@ Console.WriteLine(++f3);
 Console.WriteLine(f3);
 
 var k1 = new Fraction(2, 3);
-var k2 = new Fraction(-6, -9);
+var k2 = new Fraction(3, 4);
 
 Console.WriteLine($"{k1} < {k2}: {k1<k2}");
 
@@ -65,3 +65,29 @@ Console.WriteLine($"{k1} == {k2}: {k1 == k2}");
 
 
 //Console.WriteLine(k1.Equals(new int[] {5,6}));
+
+
+Console.WriteLine(k1.CompareTo(k2));
+
+Fraction[] arr = {new Fraction(23,7),f, k1, f2,f,f2,f3};
+
+
+Console.WriteLine("****************************************");
+
+for (int i = 0; i < arr.Length; i++)
+{
+    Console.WriteLine(arr[i]);
+}
+
+Console.WriteLine("****************************************");
+
+arr.Sort();
+
+for (int i = 0; i < arr.Length; i++)
+{
+    Console.WriteLine(arr[i]);
+}
+
+
+
+
